@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
-import axios from "axios";
+import api from "../api/axios";
 import "../../public/stylesheets/Protected.css"
 
 function GuestRoute() {
     const [auth, setAuth] = useState(null);
 
     useEffect(() => {
-        axios.get(`${import.meta.env.VITE_API_URL}/users/check-auth`, {
-            withCredentials: true
-        })
+        api.get("/users/check-auth", { skipToast: true })
         .then(() => setAuth(true))
         .catch(() => setAuth(false));
     }, []);

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 import { Link, useNavigate } from "react-router-dom";
 import "../../public/stylesheets/AdminLogin.css";
 
@@ -25,15 +25,9 @@ const AdminLogin = () => {
         setLoading(true);
 
         try {
-            await axios.post(`${import.meta.env.VITE_API_URL}/owners/login`, form, {
-                withCredentials: true,
-            });
-
+            await api.post("/owners/login", form);
             navigate("/AdminPanel");
         } catch (err) {
-            setError(
-                err.response?.data?.message || "Login failed. Check your details and try again."
-            );
         } finally {
             setLoading(false);
         }

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 import toast from "react-hot-toast";
 import gsap from "gsap";
 import { Link, useNavigate } from "react-router-dom";
@@ -86,14 +86,11 @@ const Login = () => {
 
         setLoading(true);
         try {
-            const res = await axios.post(`${API}/users/login`, formData, {
-                withCredentials: true,
-            });
+            const res = await api.post("/users/login", formData);
 
             toast.success(getText(res.data, "Login successful"));
             navigate("/Profile"); // user aur admin dono yahin jate hain
         } catch (err) {
-            toast.error(getText(err.response?.data, "Login failed. Try again."));
             shake();
         } finally {
             setLoading(false);

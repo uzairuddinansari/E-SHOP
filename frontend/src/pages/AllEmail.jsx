@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 import "../../public/stylesheets/AllEmails.css";
 
 const API = import.meta.env.VITE_API_URL;
@@ -69,12 +69,10 @@ function AllEmails() {
     const [openId, setOpenId] = useState(null); // kaunsa user khula hai
 
     useEffect(() => {
-        axios
-            .get(`${API}/owners/all/email`, { withCredentials: true })
+        api
+            .get("/owners/all/email")
             .then((res) => setUsers(res.data))
-            .catch((err) =>
-                setError(err.response?.data?.message || "Something went wrong")
-            )
+            .catch(() => {})
             .finally(() => setLoading(false));
     }, []);
 

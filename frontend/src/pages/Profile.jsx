@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 import toast from "react-hot-toast";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -125,11 +125,10 @@ const Profile = () => {
     const loadProducts = async () => {
         setStatus("loading");
         try {
-            const res = await axios.get(`${API}/shop`, { withCredentials: true });
+            const res = await api.get("/shop");
             setProducts(res.data);
             setStatus("ready");
         } catch (err) {
-            console.log(err);
             setStatus("error");
         }
     };
@@ -191,26 +190,22 @@ const Profile = () => {
     /* 4) Bag me add (abhi sirf screen par count badhta hai, server me save nahi hota) */
  const addToBag = async (item) => {
     try {
-        await axios.get(`${API}/add/products/${item._id}`, {
-            withCredentials: true
-        });
+        await api.get(`/add/products/${item._id}`);
 
         setBag((n) => n + 1);
         toast.success(`${item.name} added to bag`);
 
     } catch (err) {
-        toast.error("Failed to add product");
     }
 };
 
     /* 5) Logout */
     const handleLogout = async () => {
         try {
-            await axios.post(`${API}/users/logout`, {}, { withCredentials: true });
+            await api.post("/users/logout");
             toast.success("Logout Successfully");
             navigate("/", { replace: true });
         } catch (err) {
-            toast.error("Logout Failed");
         }
     };
 

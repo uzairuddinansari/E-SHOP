@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 import toast from "react-hot-toast";
 import "../../public/stylesheets/AdminPanel.css";
 
@@ -99,11 +99,9 @@ function AddProduct() {
 
     const GetProduct = async () => {
         try {
-            const res = await axios.get(`${API}/shop`, { withCredentials: true });
+            const res = await api.get("/shop");
             setProducts(res.data);
         } catch (error) {
-            console.log(error);
-            toast.error("Couldn't load products");
         } finally {
             setLoadingList(false);
         }
@@ -163,21 +161,16 @@ function AddProduct() {
             });
 
             if (editingId) {
-                await axios.put(`${API}/products/${editingId}`, data, {
-                    withCredentials: true,
-                });
+                await api.put(`/products/${editingId}`, data);
                 toast.success("Product updated");
             } else {
-                await axios.post(`${API}/products/create`, data, {
-                    withCredentials: true,
-                });
+                await api.post("/products/create", data);
                 toast.success("Product created");
             }
 
             cancelEdit();
             GetProduct();
         } catch (error) {
-            setErr(error.response?.data?.message || error.message);
         } finally {
             setSubmitting(false);
         }
@@ -189,15 +182,12 @@ function AddProduct() {
 
         try {
             setDeletingId(item._id);
-            await axios.delete(`${API}/products/${item._id}`, {
-                withCredentials: true,
-            });
+            await api.delete(`/products/${item._id}`);
 
             setProducts((prev) => prev.filter((p) => p._id !== item._id));
             if (editingId === item._id) cancelEdit();
             toast.success("Product deleted");
         } catch (error) {
-            toast.error(error.response?.data?.message || "Failed to delete product");
         } finally {
             setDeletingId(null);
         }

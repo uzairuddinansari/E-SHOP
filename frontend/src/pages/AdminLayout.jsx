@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../api/axios";
 import toast from "react-hot-toast";
 import "../../public/stylesheets/AdminLayout.css";
 
@@ -101,11 +101,10 @@ function AdminLayout() {
         if (loggingOut) return;
         try {
             setLoggingOut(true);
-            await axios.post(`${API}/owners/logout`, {}, { withCredentials: true });
+            await api.post("/owners/logout");
             toast.success("Logged out");
             navigate("/login/admin", { replace: true });
         } catch {
-            toast.error("Logout failed");
             setLoggingOut(false);
         }
     };

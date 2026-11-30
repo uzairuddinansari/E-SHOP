@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import api from "../api/axios";
 import "../../public/stylesheets/AdminHome.css";
 
 const API = import.meta.env.VITE_API_URL;
@@ -66,8 +66,8 @@ function AdminHome() {
     useEffect(() => {
         let alive = true;
 
-        axios
-            .get(`${API}/shop`, { withCredentials: true })
+        api
+            .get("/shop")
             .then((res) => {
                 if (alive) setProducts(Array.isArray(res.data) ? res.data : []);
             })

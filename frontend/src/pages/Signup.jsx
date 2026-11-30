@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import axios from "axios";
+import api from "../api/axios";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
 import gsap from "gsap";
@@ -275,24 +275,16 @@ const Signup = () => {
         setServerError("");
 
         try {
-            const response = await axios.post(
-                `${API}/users/create`,
-                {
-                    fullName: formData.fullName.trim(),
-                    email: formData.email.trim(),
-                    password: formData.password,
-                },
-                { withCredentials: true }
-            );
+            const response = await api.post("/users/create", {
+                fullName: formData.fullName.trim(),
+                email: formData.email.trim(),
+                password: formData.password,
+            });
 
             toast.success(typeof response.data === "string" ? response.data : "Account created");
             setDone(true);
             playSuccess();
         } catch (err) {
-            const data = err.response?.data;
-            setServerError(
-                (typeof data === "string" && data) || data?.message || "Something went wrong. Please try again."
-            );
             shake();
         } finally {
             setLoading(false);

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import api from "../api/axios";
 import toast from "react-hot-toast";
 import gsap from "gsap";
 import "../../public/stylesheets/Cart.css";
@@ -61,11 +61,10 @@ const Cart = () => {
     const loadCart = async () => {
         setStatus("loading");
         try {
-            const res = await axios.get(`${API}/cart`, { withCredentials: true });
+            const res = await api.get("/cart");
             setAdded(Array.isArray(res.data) ? res.data : []);
             setStatus("ready");
         } catch (err) {
-            
             setStatus("error");
         }
     };
@@ -119,7 +118,7 @@ const Cart = () => {
         setRemovingId(item._id);
 
         try {
-            await axios.delete(`${API}/cart/${item._id}`, { withCredentials: true });
+            await api.delete(`/cart/${item._id}`);
 
             const row = pageRef.current?.querySelector(`[data-id="${item._id}"]`);
             if (row && !prefersReduced()) {
@@ -131,8 +130,6 @@ const Cart = () => {
             setAdded((prev) => prev.filter((p) => p._id !== item._id));
             toast.success(`${item.name} removed from bag`);
         } catch (err) {
-            const msg = err.response?.data;
-            toast.error(typeof msg === "string" && msg ? msg : "Failed to remove product");
         } finally {
             setRemovingId(null);
         }

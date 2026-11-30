@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
-import axios from "axios";
+import api from "../api/axios";
 import "../../public/stylesheets/Protected.css"
 
 function ProtectedRoute(props) {
     const [auth, setAuth] = useState(null);
 
     useEffect(() => {
-    axios.get(`${import.meta.env.VITE_API_URL}${props.route}`, {
-        withCredentials: true
-    })
+    api.get(props.route, { skipToast: true })
     .then(() => setAuth(true))
     .catch((err) => {
         setAuth(false);
