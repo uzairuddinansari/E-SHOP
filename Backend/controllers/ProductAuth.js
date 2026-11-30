@@ -1,4 +1,6 @@
-const productModel = require("../models/product-schema")
+const mongoose = require("mongoose");
+const productModel = require("../models/product-schema");
+const usermodel = require("../models/user-model");
 
 module.exports.createProduct = async (req, res) => {
     try {
@@ -19,10 +21,9 @@ module.exports.createProduct = async (req, res) => {
             product: newProduct
         });
 
-        res.send(newProduct)
-
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        console.log(error.message);
+        res.status(500).json({ message: "Failed to create product" });
     }
 }
 
@@ -48,7 +49,8 @@ module.exports.updateProduct = async (req, res) => {
 
         res.status(200).json({ message: "Product updated successfully" });
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        console.log(error.message);
+        res.status(500).json({ message: "Failed to update product" });
     }
 }
 
@@ -72,6 +74,7 @@ module.exports.deleteProduct = async (req, res) => {
 
         res.status(200).json({ message: "Product deleted successfully" });
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        console.log(error.message);
+        res.status(500).json({ message: "Failed to delete product" });
     }
 }

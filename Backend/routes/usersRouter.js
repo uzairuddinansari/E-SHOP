@@ -17,7 +17,8 @@ router.get("/check-auth", anyAuth ,(req, res) => {
     try{
       res.status(200).json({ authenticated: true, role: req.role });
     }catch(err){
-        res.send(err.massage)
+        console.log(err.message);
+        res.status(500).json({ message: "Auth check failed" });
     }
 });
 

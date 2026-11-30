@@ -19,14 +19,15 @@ router.post("/login", loginCheckAuth);
 
 router.post("/logout", logoutAdmin)
 
-router.get("/check/Admin", AdminAuth, (req,res)=>{
-   try{
-     res.status(201).send("shop is Here")
+router.get("/check/Admin", AdminAuth, (req, res) => {
+    try {
+        res.status(200).json({ message: "Admin verified" });
     }
-    catch(err){
-        res.status(500).send(err.massage)
+    catch (err) {
+        console.log(err.message);
+        res.status(500).json({ message: "Admin verification failed" });
     }
-})
+});
 
 router.get("/All/email", AdminAuth, async (req, res) => {
     try {
@@ -37,7 +38,8 @@ router.get("/All/email", AdminAuth, async (req, res) => {
         res.status(200).json(users);
 
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        console.log(err.message);
+        res.status(500).json({ message: "Failed to fetch user emails" });
     }
 });
 

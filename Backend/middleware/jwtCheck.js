@@ -32,9 +32,9 @@ module.exports = async (req, res, next) => {
         next();
 
     } catch (err) {
-        req.flash("error", "Something Went Wrong");
+        console.log(err.message);
         return res.status(401).json({
-            message: req.flash("error")
+            message: "Authentication failed"
         });
     }
 };
