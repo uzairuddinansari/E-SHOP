@@ -1,0 +1,318 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap");
+
+/* NOTE: yahan koi bhi plain `aside` / `main` selector nahi hai.
+   Sab kuch .adl-* classes ke andar scoped hai, taake baaki pages
+   (Login, Signup, Profile, Cart) par kuch leak na ho. */
+
+.adl {
+    --fog: #edf0f6;
+    --paper: #ffffff;
+    --ink: #161b2e;
+    --ink-2: #5b6482;
+    --line: #dde2ee;
+    --accent: #3a47d5;
+    --accent-dark: #2e39b3;
+    --accent-tint: #e6e8fb;
+    --danger: #c2362e;
+    --side: #12162b;
+    --side-w: 264px;
+
+    display: grid;
+    grid-template-columns: var(--side-w) minmax(0, 1fr);
+    min-height: 100vh;
+    background: var(--fog);
+    color: var(--ink);
+    font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.adl *,
+.adl *::before,
+.adl *::after {
+    box-sizing: border-box;
+}
+
+.adl :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- sidebar ---------- */
+.adl-side {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 22px 16px 18px;
+    background: var(--side);
+    color: #fff;
+    overflow-y: auto;
+}
+
+.adl-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 8px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.adl-brand strong,
+.adl-title h1 {
+    display: block;
+    font-family: "Sora", "DM Sans", system-ui, sans-serif;
+    font-weight: 700;
+}
+
+.adl-brand strong {
+    font-size: 16px;
+}
+
+.adl-brand small {
+    color: #8e96b8;
+    font-size: 12px;
+}
+
+.adl-logo {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #5662f0, var(--accent-dark));
+    font-family: "Sora", "DM Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(58, 71, 213, 0.45);
+}
+
+/* ---------- nav ---------- */
+.adl-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    padding-top: 18px;
+}
+
+.adl-nav-label {
+    margin: 14px 10px 6px;
+    color: #6c7497;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.adl-nav-label:first-child {
+    margin-top: 0;
+}
+
+.adl-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    color: #b4bad6;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+}
+
+.adl-link svg {
+    flex: none;
+}
+
+.adl-link:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+}
+
+.adl-link.is-active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(58, 71, 213, 0.4);
+}
+
+.adl-link.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.adl-link.is-disabled:hover {
+    background: transparent;
+    color: #b4bad6;
+}
+
+.adl-link em {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* ---------- sidebar footer: user + logout ---------- */
+.adl-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.adl-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px;
+}
+
+.adl-user strong {
+    display: block;
+    font-size: 14px;
+}
+
+.adl-user small {
+    color: #8e96b8;
+    font-size: 12px;
+}
+
+.adl-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    font-weight: 600;
+}
+
+.adl-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    background: transparent;
+    color: #f2c2be;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.adl-logout:hover:not(:disabled) {
+    background: rgba(194, 54, 46, 0.18);
+    border-color: rgba(242, 194, 190, 0.45);
+    color: #fff;
+}
+
+.adl-logout:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+/* ---------- content ---------- */
+.adl-body {
+    min-width: 0;
+}
+
+.adl-top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 72px;
+    padding: 12px 32px;
+    background: rgba(237, 240, 246, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.adl-title h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.adl-title p {
+    margin: 1px 0 0;
+    color: var(--ink-2);
+    font-size: 13px;
+}
+
+.adl-burger {
+    display: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.adl-main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 32px 56px;
+}
+
+.adl-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgba(14, 18, 40, 0.55);
+}
+
+/* ---------- tablet / mobile: sidebar drawer ---------- */
+@media (max-width: 900px) {
+    .adl {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .adl-side {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 40;
+        width: min(82vw, var(--side-w));
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .adl-side.is-open {
+        transform: translateX(0);
+        box-shadow: 12px 0 40px rgba(14, 18, 40, 0.35);
+    }
+
+    .adl-burger {
+        display: grid;
+    }
+
+    .adl-top {
+        padding: 12px 16px;
+    }
+
+    .adl-main {
+        padding: 20px 14px 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .adl * {
+        transition: none !important;
+    }
+}

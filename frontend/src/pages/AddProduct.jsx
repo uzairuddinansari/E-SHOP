@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
 import "../../public/stylesheets/AdminPanel.css";
@@ -60,9 +59,7 @@ function ColorField({ label, name, value, onChange }) {
     );
 }
 
-function AdminPanel() {
-    const navigate = useNavigate();
-
+function AddProduct() {
     const [products, setProducts] = useState([]);
     const [loadingList, setLoadingList] = useState(true);
     const [submitting, setSubmitting] = useState(false);
@@ -206,16 +203,6 @@ function AdminPanel() {
         }
     };
 
-    const logoutAdmin = async () => {
-        try {
-            await axios.post(`${API}/owners/logout`, {}, { withCredentials: true });
-            toast.success("Logged out");
-            navigate("/login/admin", { replace: true });
-        } catch (error) {
-            toast.error("Logout failed");
-        }
-    };
-
     const filtered = useMemo(() => {
         const q = query.trim().toLowerCase();
         if (!q) return products;
@@ -226,16 +213,6 @@ function AdminPanel() {
 
     return (
         <div className="adm">
-            <header className="adm-bar">
-                <div className="adm-brand">
-                    <strong>Shop admin</strong>
-                    <span>Products</span>
-                </div>
-                <button className="adm-ghost" onClick={logoutAdmin}>
-                    Log out
-                </button>
-            </header>
-
             <div className="adm-layout">
                 {/* ---------- Add / Edit product ---------- */}
                 <section className="adm-panel adm-form-panel">
@@ -435,4 +412,4 @@ function AdminPanel() {
     );
 }
 
-export default AdminPanel;
+export default AddProduct;

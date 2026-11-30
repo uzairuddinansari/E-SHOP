@@ -1,0 +1,347 @@
+/* Colours (--ink, --accent, --line ...) AdminLayout.css ke .adl se inherit hote hain */
+
+.admin-home {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    color: var(--ink);
+}
+
+.admin-home h2,
+.admin-home h3 {
+    margin: 0;
+    font-family: "Sora", "DM Sans", system-ui, sans-serif;
+}
+
+/* ---------- heading ---------- */
+.home-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.home-head span,
+.home-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--ink-2);
+}
+
+.home-head h2 {
+    margin: 6px 0 4px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.home-head p,
+.home-card p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 14px;
+}
+
+.home-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(58, 71, 213, 0.3);
+    transition: background 0.15s, transform 0.15s;
+}
+
+.home-cta:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+}
+
+.home-cta svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---------- stat cards ---------- */
+.home-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.stat-card {
+    position: relative;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+}
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: var(--accent-tint);
+    color: var(--accent);
+}
+
+.stat-icon--green {
+    background: #e3f4ea;
+    color: #2f8a57;
+}
+
+.stat-label {
+    display: block;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.stat-card h3 {
+    margin: 6px 0 4px;
+    font-size: 28px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.stat-card small {
+    color: #8b93ad;
+    font-size: 12px;
+}
+
+.active-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2f8a57;
+}
+
+.active-status i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #2f8a57;
+    box-shadow: 0 0 0 4px #d6efe0;
+}
+
+/* ---------- bottom grid ---------- */
+.home-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.home-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.home-card {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+}
+
+.home-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.home-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.home-card-head a,
+.home-empty a {
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.home-card-head a:hover,
+.home-empty a:hover {
+    text-decoration: underline;
+}
+
+.home-empty {
+    margin: 20px 0 6px;
+}
+
+/* ---------- latest products list ---------- */
+.home-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.home-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.home-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.home-thumb {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px rgba(22, 27, 46, 0.1);
+    overflow: hidden;
+}
+
+.home-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    object-fit: contain;
+}
+
+.home-item {
+    flex: 1;
+    min-width: 0;
+}
+
+.home-item strong {
+    display: block;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.home-item small {
+    color: var(--ink-2);
+    font-size: 13px;
+}
+
+.home-badge {
+    flex: none;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--accent-tint);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ---------- quick actions ---------- */
+.home-action {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.home-action > span {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent-tint);
+    color: var(--accent);
+}
+
+.home-action strong {
+    display: block;
+    font-size: 14px;
+}
+
+.home-action small {
+    color: var(--ink-2);
+    font-size: 12px;
+}
+
+a.home-action:hover {
+    border-color: var(--accent);
+    background: #f8f9fe;
+}
+
+.home-action.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.home-action.is-disabled > span {
+    background: var(--fog);
+    color: var(--ink-2);
+}
+
+/* ---------- welcome card ---------- */
+.welcome-card {
+    border: 0;
+    background: linear-gradient(145deg, #1b2150, #12162b);
+    color: #fff;
+}
+
+.welcome-card .home-tag {
+    color: #8e96b8;
+}
+
+.welcome-card h3 {
+    margin: 14px 0 10px;
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+.welcome-card p {
+    max-width: 300px;
+    color: #b4bad6;
+    line-height: 1.6;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+    .home-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .home-bottom {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .home-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .home-head h2 {
+        font-size: 22px;
+    }
+    .home-card {
+        padding: 18px;
+    }
+}
