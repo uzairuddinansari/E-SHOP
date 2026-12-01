@@ -2,7 +2,9 @@ const cookieOptions = require("../utils/cookieOptions");
 const OwnersSchema = require("../models/owner-schema")
 const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
-const loginCheckAuth = async (req, res) => {
+const userModel = require("../models/user-model")
+
+module.exports.loginCheckAuth = async (req, res) => {
     try {
         const { email, password } = req.body;
 
@@ -40,4 +42,22 @@ const loginCheckAuth = async (req, res) => {
     }
 }
 
-module.exports = loginCheckAuth
+module.exports.getAllUserEmails = async (req, res) => {
+    try {
+        let users = await userModel.find({})
+            .select("_id email Card")
+            .populate("Card");
+
+        const result = users.map(u => {
+            const userObj = u.toObject();
+            userObj.Card = (userObj.Card || []).filter(Boolean);
+            return userObj;
+        });
+
+        res.status(200).json(result);
+
+    } catch (err) {
+        console.log(err.message);
+        res.status(500).json({ message: "Failed to fetch user emails" });
+    }
+}

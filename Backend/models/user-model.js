@@ -1,7 +1,4 @@
 const mongoose = require("mongoose")
-
-
-
 const userModel = mongoose.Schema({
     fullName : {
         type:String,
@@ -14,11 +11,7 @@ const userModel = mongoose.Schema({
     Card : [{ 
     type: mongoose.Schema.Types.ObjectId, 
     ref: 'products' // Must match the exact name used in mongoose.model('Card', cardSchema)
-  }],
-    orders : {
-        type : Array,
-        default : []
-    },
+     }],
     contact : Number ,
     picture : String,
 })

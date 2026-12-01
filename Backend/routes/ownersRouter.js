@@ -1,10 +1,9 @@
 const express = require("express");
 const router = express.Router();
-const loginCheckAuth = require("../controllers/AdminAuthVerify")
+const {loginCheckAuth , getAllUserEmails} = require("../controllers/AdminAuthVerify")
 const logoutAdmin = require("../controllers/AdminLogOut")
 const CreateAdmin = require("../controllers/CreateAdmin")
 const AdminAuth = require("../middleware/AdminCheck")
-const userModel = require("../models/user-model")
 
 
 if (process.env.NODE_ENV === "development") {
@@ -29,18 +28,6 @@ router.get("/check/Admin", AdminAuth, (req, res) => {
     }
 });
 
-router.get("/All/email", AdminAuth, async (req, res) => {
-    try {
-        let users = await userModel.find({})
-            .select("_id email Card")
-            .populate("Card");
-
-        res.status(200).json(users);
-
-    } catch (err) {
-        console.log(err.message);
-        res.status(500).json({ message: "Failed to fetch user emails" });
-    }
-});
+router.get("/All/email", AdminAuth, getAllUserEmails);
 
 module.exports = router;

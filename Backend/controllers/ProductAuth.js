@@ -1,19 +1,37 @@
 const mongoose = require("mongoose");
 const productModel = require("../models/product-schema");
 const usermodel = require("../models/user-model");
+const imagekit = require("../config/imagekit");
 
 module.exports.createProduct = async (req, res) => {
     try {
-        const {name,price,discount,bgColor,panelColor,textColor} = req.body;
-        
+        const {
+            name, price, discount,
+            bgColor, panelColor, textColor
+        } = req.body;
+
+        if (!req.file) {
+            return res.status(400).json({
+                message: "Image required"
+            });
+        }
+
+        const uploadedImage = await imagekit.upload({
+            file: req.file.buffer,
+            fileName: req.file.originalname,
+            folder: "/Basta-Products",
+            useUniqueFileName: true
+        });
+
         const newProduct = await productModel.create({
-            image:req.file.buffer,
+            image: uploadedImage.url,
+            imagePublicId: uploadedImage.fileId,
             name,
             price,
             discount,
             bgColor,
             panelColor,
-            textColor,
+            textColor
         });
 
         res.status(201).json({
@@ -23,36 +41,70 @@ module.exports.createProduct = async (req, res) => {
 
     } catch (error) {
         console.log(error.message);
-        res.status(500).json({ message: "Failed to create product" });
+
+        res.status(500).json({
+            message: "Failed to create product"
+        });
     }
-}
+};
 
 module.exports.updateProduct = async (req, res) => {
     try {
         if (!mongoose.isValidObjectId(req.params.id)) {
-            return res.status(400).json({ message: "Invalid product id" });
+            return res.status(400).json({
+                message: "Invalid product id"
+            });
         }
 
-        const { name, price, discount, bgColor, panelColor, textColor } = req.body;
-        const updates = { name, price, discount, bgColor, panelColor, textColor };
+        const product = await productModel.findById(req.params.id);
 
-        if (req.file) updates.image = req.file.buffer; // nayi image aayi to hi badlo
+        if (!product) {
+            return res.status(404).json({
+                message: "Product not found"
+            });
+        }
 
-        const updated = await productModel.findByIdAndUpdate(req.params.id, updates, {
-            new: true,
-            runValidators: true,
+        const {
+            name, price, discount,
+            bgColor, panelColor, textColor
+        } = req.body;
+
+        Object.assign(product, {
+            name, price, discount,
+            bgColor, panelColor, textColor
         });
 
-        if (!updated) {
-            return res.status(404).json({ message: "Product not found" });
+        if (req.file) {
+            const uploadedImage = await imagekit.upload({
+                file: req.file.buffer,
+                fileName: req.file.originalname,
+                folder: "/Basta-Products",
+                useUniqueFileName: true
+            });
+
+            if (product.imagePublicId) {
+                await imagekit.deleteFile(product.imagePublicId);
+            }
+
+            product.image = uploadedImage.url;
+            product.imagePublicId = uploadedImage.fileId;
         }
 
-        res.status(200).json({ message: "Product updated successfully" });
+        await product.save();
+
+        res.status(200).json({
+            message: "Product updated successfully",
+            product
+        });
+
     } catch (error) {
         console.log(error.message);
-        res.status(500).json({ message: "Failed to update product" });
+
+        res.status(500).json({
+            message: "Failed to update product"
+        });
     }
-}
+};
 
 module.exports.deleteProduct = async (req, res) => {
     try {
