@@ -5,22 +5,46 @@ import "../../public/stylesheets/AllEmails.css";
 const API = import.meta.env.VITE_API_URL;
 
 /* ---------- ek cart product ki chhoti row ---------- */
-function CartItem({ product }) {
+function CartItem({ product, qty }) {
+    const total = (product.price || 0) * qty;
     return (
         <li className="ae-item">
             <span className="ae-thumb" style={{ background: product.bgColor }}>
-                <img src={`data:image/jpeg;base64,${product.image}`} alt={product.name} />
+                {product.image ? (
+                    <img src={product.image} alt={product.name} />
+                ) : (
+                    <span style={{ fontSize: 10, color: "#999" }}>No img</span>
+                )}
             </span>
 
             <span className="ae-item-name">{product.name}</span>
-            <span className="ae-item-price">Rs. {product.price}</span>
+            <span className="ae-item-qty">×{qty}</span>
+            <span className="ae-item-price">Rs. {total.toLocaleString("en-PK")}</span>
         </li>
     );
 }
 
+/* helper: cart array me same product ko group karo */
+function groupCart(cart) {
+    const map = new Map();
+    cart.forEach((item) => {
+        if (!item || !item._id) return;
+        if (map.has(item._id)) {
+            map.get(item._id).qty += 1;
+        } else {
+            map.set(item._id, { ...item, qty: 1 });
+        }
+    });
+    return [...map.values()];
+}
+
 /* ---------- ek user ka card (click karo to cart khulta hai) ---------- */
 function UserCard({ user, isOpen, onToggle }) {
-    const cart = user.Card || []; // agar Card na ho to crash na ho
+    const cart = user.Card || [];
+    const grouped = groupCart(cart);
+    const uniqueCount = grouped.length;
+    const totalQty = grouped.reduce((s, g) => s + g.qty, 0);
+    const totalPrice = grouped.reduce((s, g) => s + (g.price || 0) * g.qty, 0);
 
     return (
         <li className="ae-user">
@@ -33,7 +57,7 @@ function UserCard({ user, isOpen, onToggle }) {
                 </span>
 
                 <span className={`ae-count ${cart.length === 0 ? "is-empty" : ""}`}>
-                    {cart.length} {cart.length === 1 ? "item" : "items"}
+                    {uniqueCount} {uniqueCount === 1 ? "product" : "products"} · {totalQty} {totalQty === 1 ? "item" : "items"}
                 </span>
 
                 <span className={`ae-arrow ${isOpen ? "is-open" : ""}`} aria-hidden="true">
@@ -45,14 +69,19 @@ function UserCard({ user, isOpen, onToggle }) {
                 <div className="ae-cart">
                     <h4>Cart products</h4>
 
-                    {cart.length === 0 ? (
+                    {grouped.length === 0 ? (
                         <p className="ae-note">This user's cart is empty.</p>
                     ) : (
-                        <ul className="ae-items">
-                            {cart.map((product, index) => (
-                                <CartItem key={`${product._id}-${index}`} product={product} />
-                            ))}
-                        </ul>
+                        <>
+                            <ul className="ae-items">
+                                {grouped.map((product) => (
+                                    <CartItem key={product._id} product={product} qty={product.qty} />
+                                ))}
+                            </ul>
+                            <div className="ae-cart-total">
+                                <strong>Total: {totalQty} items · Rs. {totalPrice.toLocaleString("en-PK")}</strong>
+                            </div>
+                        </>
                     )}
                 </div>
             )}

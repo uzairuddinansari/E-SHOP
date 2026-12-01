@@ -73,7 +73,7 @@ function ProductCard({ item ,addToBag}) {
             {/* image wala hissa: admin ka chuna hua bgColor */}
             <div className="sp-card-image" style={{ backgroundColor: item.bgColor || "#F3F0FF" }}>
                 <img
-                    src={`data:image/jpeg;base64,${item.image}`}
+                    src={item.image}
                     alt={item.name}
                     loading="lazy"
                 />

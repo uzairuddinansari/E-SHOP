@@ -20,6 +20,10 @@ const PAGES = {
         title: "Emails",
         sub: "All users and what is in their carts",
     },
+    "/adminpanel/orders": {
+        title: "Orders",
+        sub: "Manage customer orders and update their status",
+    },
 };
 
 /* ---------- small inline icons ---------- */
@@ -59,6 +63,14 @@ const MailIcon = () => (
     <Svg>
         <rect x="3" y="5" width="18" height="14" rx="2" />
         <path d="m3 7 9 6 9-6" />
+    </Svg>
+);
+
+const OrdersIcon = () => (
+    <Svg>
+        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+        <rect x="9" y="3" width="6" height="4" rx="1" />
+        <path d="M9 12h6M9 16h4" />
     </Svg>
 );
 
@@ -148,6 +160,15 @@ function AdminLayout() {
                     >
                         <MailIcon />
                         <span>Emails</span>
+                    </NavLink>
+
+                    <NavLink
+                        to="/AdminPanel/orders"
+                        className={navClass}
+                        onClick={closeMenu}
+                    >
+                        <OrdersIcon />
+                        <span>Orders</span>
                     </NavLink>
                 </nav>
 

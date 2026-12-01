@@ -123,7 +123,7 @@ function AddProduct() {
     /* ===== NEW: Edit dabane par product ka data form me bhar do ===== */
     const startEdit = (item) => {
         setEditingId(item._id);
-        setExistingPreview(`data:image/jpeg;base64,${item.image}`);
+        setExistingPreview(item.image);
         setForm({
             image: null, // nayi image na chuni to purani hi rahegi
             name: item.name || "",
@@ -348,7 +348,7 @@ function AddProduct() {
                                         style={{ background: item.bgColor }}
                                     >
                                         <img
-                                            src={`data:image/jpeg;base64,${item.image}`}
+                                            src={item.image}
                                             alt={item.name}
                                         />
                                     </div>

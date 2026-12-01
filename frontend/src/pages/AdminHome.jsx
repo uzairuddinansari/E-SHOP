@@ -179,7 +179,7 @@ function AdminHome() {
                                 <li key={p._id}>
                                     <span className="home-thumb" style={{ background: p.bgColor }}>
                                         <img
-                                            src={`data:image/jpeg;base64,${p.image}`}
+                                            src={p.image}
                                             alt={p.name}
                                         />
                                     </span>

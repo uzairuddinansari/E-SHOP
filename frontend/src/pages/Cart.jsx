@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import toast from "react-hot-toast";
 import gsap from "gsap";
@@ -51,6 +51,7 @@ function TrashIcon() {
 }
 
 const Cart = () => {
+    const navigate = useNavigate();
     const pageRef = useRef(null);
 
     const [added, setAdded] = useState([]); // server se aayi list (duplicates ke saath)
@@ -212,7 +213,7 @@ const Cart = () => {
                                             style={{ backgroundColor: item.bgColor || "#F3F0FF" }}
                                         >
                                             <img
-                                                src={`data:image/jpeg;base64,${item.image}`}
+                                                src={item.image}
                                                 alt={item.name}
                                             />
                                         </div>
@@ -274,9 +275,18 @@ const Cart = () => {
                                 </div>
                             </dl>
 
-                            <Link className="cp-primary" to="/Profile">
-                                Continue shopping
-                            </Link>
+                            <button
+                                type="button"
+                                className="cp-primary"
+                                onClick={async () => {
+                                    try {
+                                        const res = await api.get("/checkout");
+                                        navigate(res.data?.redirect || "/checkout");
+                                    } catch (err) {}
+                                }}
+                            >
+                                Checkout
+                            </button>
                         </aside>
                     </div>
                 )}

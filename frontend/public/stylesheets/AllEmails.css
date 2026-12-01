@@ -253,10 +253,32 @@
     font-weight: 500;
 }
 
+.ae-item-qty {
+    flex: none;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-tint, #eef0ff);
+    color: var(--accent, #4f46e5);
+    font-size: 13px;
+    font-weight: 600;
+}
+
 .ae-item-price {
     flex: none;
     color: var(--ink-2);
     font-size: 14px;
+    font-weight: 600;
+    min-width: 80px;
+    text-align: right;
+}
+
+.ae-cart-total {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px solid var(--line, #e5e7eb);
+    text-align: right;
+    font-size: 15px;
+    color: var(--ink);
 }
 
 /* ---------- responsive ---------- */
