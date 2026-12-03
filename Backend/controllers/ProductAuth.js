@@ -6,7 +6,7 @@ const imagekit = require("../config/imagekit");
 module.exports.createProduct = async (req, res) => {
     try {
         const {
-            name, price, discount,
+            name, price,article, discount, 
             bgColor, panelColor, textColor
         } = req.body;
 
@@ -28,6 +28,7 @@ module.exports.createProduct = async (req, res) => {
             imagePublicId: uploadedImage.fileId,
             name,
             price,
+            article,
             discount,
             bgColor,
             panelColor,

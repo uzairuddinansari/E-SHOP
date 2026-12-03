@@ -9,6 +9,7 @@ const connectDB = require("./config/mongoose-connection.js");
 const expressSession = require("express-session");
 const flash = require("connect-flash");
 const cors = require("cors");
+const PORT = process.env.PORT || 3000;
 
 const ownersRouter = require("./routes/ownersRouter.js");
 const productsRouter = require("./routes/productsRouter.js");
@@ -17,8 +18,8 @@ const indexRouter = require("./routes/index.js");
 
 app.use(cors({
     origin: [
-        "http://localhost:5173",,
-        process.env.VITE_API_URL,
+        "http://localhost:5173",
+        process.env.FRONTEND_URL
     ].filter(Boolean),
     credentials: true
 }));
@@ -56,6 +57,8 @@ app.use("/owners", ownersRouter);
 app.use("/products", productsRouter);
 app.use("/users", usersRouter);
 
-app.listen(3000);
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
 
 module.exports = app;

@@ -8,6 +8,10 @@ const productSchema = mongoose.Schema({
     imagePublicId: String,
     name: String,
     price: Number,
+    article:{
+        type:String,
+        require:true
+    },
     discount: {
         type: Number,
         default: 0
@@ -15,6 +19,7 @@ const productSchema = mongoose.Schema({
     bgColor: String,
     panelColor: String,
     textColor: String,
+
 });
 
 module.exports = mongoose.model("products", productSchema);
