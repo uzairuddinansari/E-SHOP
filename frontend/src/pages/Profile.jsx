@@ -66,10 +66,13 @@ function BagIcon() {
 
 /* ---------- ek product ka card ---------- */
 function ProductCard({ item ,addToBag}) {
+    const navigate = useNavigate();
     const hasDiscount = item.discount > 0;
 
     return (
-        <article className="sp-card">
+        <article className="sp-card" onClick={() => navigate(`/article/${item._id}`)}
+>
+            
             {/* image wala hissa: admin ka chuna hua bgColor */}
             <div className="sp-card-image" style={{ backgroundColor: item.bgColor || "#F3F0FF" }}>
                 <img
@@ -82,7 +85,10 @@ function ProductCard({ item ,addToBag}) {
 
                 <button
     className="sp-add"
-    onClick={() => addToBag(item)}
+    onClick={(e) => {
+        addToBag(item);
+        e.stopPropagation();
+    }}
     aria-label={`Add ${item.name} to bag`}
 >
     +

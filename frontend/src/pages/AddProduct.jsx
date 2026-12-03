@@ -20,6 +20,7 @@ const emptyForm = {
     bgColor: "#E8ECF4",
     panelColor: "#FFFFFF",
     textColor: "#161B2E",
+    article : "Premuim Bag"
 };
 
 /* Colour field: swatch on top, hex code below */
@@ -252,6 +253,17 @@ function AddProduct() {
                                 required
                             />
                         </label>
+                        <label className="adm-field">
+    <span>Product Article</span>
+    <textarea
+        name="article"
+        value={form.article}
+        onChange={handleChange}
+        placeholder="Write your product description..."
+        rows={5}
+        required
+    />
+</label>
 
                         <div className="adm-two">
                             <label className="adm-field">

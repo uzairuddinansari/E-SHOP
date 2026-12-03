@@ -154,6 +154,21 @@
     gap: 6px;
 }
 
+.adm-field textarea {
+    width: 100%;
+    min-height: 120px;
+    resize: vertical;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font: inherit;
+    outline: none;
+}
+
+.adm-field textarea:focus {
+    border-color: #161B2E;
+}
+
 .adm-field > span {
     color: var(--ink-2);
     font-size: 13px;

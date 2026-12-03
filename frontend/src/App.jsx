@@ -14,6 +14,7 @@ import AddProduct from "./pages/AddProduct";
 import AllEmail from "./pages/AllEmail";
 import AdminOrders from "./pages/Order";
 import Ordercheckout from "./pages/Ordercheckout";
+import Article from "./pages/Article";
 
 function App() {
     return (
@@ -30,6 +31,7 @@ function App() {
                     <Route path="/Profile" element={<Profile />} />
                     <Route path="/cart" element={<Cart />} />
                     <Route path="/checkout" element={<Ordercheckout />} />
+                    <Route path="/article/:id" element={<Article />} />
                 </Route>
 
                 <Route element={<ProtectedRoute route="/owners/check/Admin" redirect="/login/admin" />}>

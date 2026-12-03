@@ -284,11 +284,14 @@
     border-radius: 20px;
     background: #fff;
     transition: box-shadow 0.25s, border-color 0.25s;
+        transition: transform 0.3s ease;
+        cursor: pointer;
 }
 
 .sp-card:hover {
     border-color: #cfc9e6;
     box-shadow: 0 22px 44px -26px rgba(23, 19, 43, 0.35);
+    transform: translateY(-5px);
 }
 
 .sp-card-image {
